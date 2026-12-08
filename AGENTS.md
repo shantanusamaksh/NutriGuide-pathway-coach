@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All nutrition maths (BMI, targets, health score, meals) lives in `src/lib/nutrition.ts` as pure functions with tests in `src/test/nutrition.test.ts`; screens never recompute it. Why: one tested source for the numbers.
+- The generated plan and daily tracking (meals eaten, water) live in memory in `src/hooks/use-plan.tsx`, provided from `__root.tsx`; result routes render `NoPlan` when no plan exists. Why: no accounts or storage; a reload starts fresh.
+- Shared chrome (TopBar, Page, StepNav, CountUp, ProgressBar) lives in `src/components/app-shell.tsx`. Why: every screen shares the same nav and Back/Next row.

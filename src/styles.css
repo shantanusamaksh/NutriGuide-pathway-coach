@@ -70,34 +70,59 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-primary-glow: var(--primary-glow);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-protein: var(--protein);
+  --color-carbs: var(--carbs);
+  --color-fat: var(--fat);
+  --color-water: var(--water);
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: var(--shadow-soft-value);
+  --shadow-glow: var(--shadow-glow-value);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  --background: oklch(0.985 0.012 100);
+  --foreground: oklch(0.23 0.04 160);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.23 0.04 160);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.23 0.04 160);
+  --primary: oklch(0.5 0.13 155);
+  --primary-foreground: oklch(0.99 0.01 110);
+  --primary-glow: oklch(0.88 0.19 125);
+  --secondary: oklch(0.95 0.035 130);
+  --secondary-foreground: oklch(0.3 0.07 158);
+  --muted: oklch(0.955 0.015 110);
+  --muted-foreground: oklch(0.47 0.03 160);
+  --accent: oklch(0.93 0.07 128);
+  --accent-foreground: oklch(0.28 0.07 158);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --border: oklch(0.9 0.025 125);
+  --input: oklch(0.88 0.03 125);
+  --ring: oklch(0.5 0.13 155);
+  --warning: oklch(0.68 0.17 52);
+  --warning-foreground: oklch(0.36 0.1 48);
+  --warning-soft: oklch(0.96 0.045 75);
+  --protein: oklch(0.5 0.13 155);
+  --carbs: oklch(0.8 0.16 85);
+  --fat: oklch(0.68 0.17 40);
+  --water: oklch(0.65 0.13 235);
+  --gradient-hero: radial-gradient(60rem 30rem at 85% -10%, oklch(0.88 0.19 125 / 0.35), transparent 60%),
+    radial-gradient(40rem 26rem at -10% 30%, oklch(0.5 0.13 155 / 0.14), transparent 60%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.5 0.13 155), oklch(0.62 0.16 145));
+  --shadow-soft-value: 0 12px 32px -16px oklch(0.3 0.08 158 / 0.28);
+  --shadow-glow-value: 0 18px 40px -14px oklch(0.5 0.13 155 / 0.55);
+  --chart-1: oklch(0.5 0.13 155);
+  --chart-2: oklch(0.8 0.16 85);
+  --chart-3: oklch(0.68 0.17 40);
+  --chart-4: oklch(0.65 0.13 235);
+  --chart-5: oklch(0.88 0.19 125);
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.129 0.042 264.695);
   --sidebar-primary: oklch(0.208 0.042 265.755);
@@ -152,5 +177,91 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+@utility animate-float {
+  animation: ng-float 5s ease-in-out infinite;
+}
+@utility animate-orbit {
+  animation: ng-spin 28s linear infinite;
+}
+@utility animate-orbit-reverse {
+  animation: ng-spin 28s linear infinite reverse;
+}
+@utility animate-rise {
+  animation: ng-rise 0.5s ease-out both;
+}
+@utility animate-pulse-ring {
+  animation: ng-pulse-ring 2.4s ease-out infinite;
+}
+@utility animate-scan {
+  animation: ng-scan 1.4s ease-in-out infinite;
+}
+
+@keyframes ng-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes ng-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ng-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ng-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes ng-scan {
+  0%,
+  100% {
+    transform: translateX(-60%);
+  }
+  50% {
+    transform: translateX(160%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
